@@ -45,6 +45,14 @@ class ServiceTests(unittest.TestCase):
             self.get("/nope")
         self.assertEqual(ctx.exception.code, 404)
 
+    def test_metrics_count_requests(self):
+        self.get("/healthz")
+        with urllib.request.urlopen(self.base + "/metrics", timeout=3) as r:
+            self.assertEqual(r.status, 200)
+            text = r.read().decode()
+        self.assertIn('http_requests_total{code="200",method="GET",route="/healthz"}', text)
+        self.assertIn("http_request_duration_seconds_bucket", text)
+
 
 if __name__ == "__main__":
     unittest.main()

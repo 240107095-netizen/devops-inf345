@@ -9,7 +9,7 @@
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
           packages = [
-            (pkgs.python3.withPackages (ps: [ ps.pyyaml ]))
+            (pkgs.python3.withPackages (ps: [ ps.pyyaml ps.prometheus-client ]))
             pkgs.git
             pkgs.gh
           ];
